@@ -1,5 +1,6 @@
 package com.example.gallerieequipes;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.ListView;
@@ -33,14 +34,20 @@ public class MainActivity extends AppCompatActivity {
         });
 
         // Données
-        toutesLesEquipes.add(new Equipe("MAR", "Équipe nationale du Maroc (Lions de l'Atlas)", R.drawable.maroc, Equipe.NATIONALE));
-        toutesLesEquipes.add(new Equipe("SEN", "Équipe nationale du Sénégal", R.drawable.senegal, Equipe.NATIONALE));
-        toutesLesEquipes.add(new Equipe("EGY", "Équipe nationale d'Égypte", R.drawable.egypte, Equipe.NATIONALE));
-        toutesLesEquipes.add(new Equipe("RCA", "Raja Club Athletic", R.drawable.raja, Equipe.CLUB));
-        toutesLesEquipes.add(new Equipe("WAC", "Wydad Athletic Club", R.drawable.wydad, Equipe.CLUB));
-        toutesLesEquipes.add(new Equipe("FAR", "Association Sportive des Forces Armées Royales", R.drawable.far, Equipe.CLUB));
-        toutesLesEquipes.add(new Equipe("RSB", "Renaissance Sportive de Berkane", R.drawable.berkane, Equipe.CLUB));
-
+        toutesLesEquipes.add(new Equipe("MAR", "Équipe nationale du Maroc", R.drawable.maroc, Equipe.NATIONALE,
+                "1955", "Rabat", "Stade Prince Moulay Abdellah", "Lions de l'Atlas", "Rouge et vert"));
+        toutesLesEquipes.add(new Equipe("SEN", "Équipe nationale du Sénégal", R.drawable.senegal, Equipe.NATIONALE,
+                "1960", "Dakar", "Stade Abdoulaye Wade", "Lions de la Teranga", "Vert, jaune, rouge"));
+        toutesLesEquipes.add(new Equipe("EGY", "Équipe nationale d'Égypte", R.drawable.egypte, Equipe.NATIONALE,
+                "1921", "Le Caire", "Stade international du Caire", "Les Pharaons", "Rouge, blanc, noir"));
+        toutesLesEquipes.add(new Equipe("RCA", "Raja Club Athletic", R.drawable.raja, Equipe.CLUB,
+                "1949", "Casablanca", "Stade Mohammed V", "Les Aigles Verts", "Vert et blanc"));
+        toutesLesEquipes.add(new Equipe("WAC", "Wydad Athletic Club", R.drawable.wydad, Equipe.CLUB,
+                "1937", "Casablanca", "Stade Mohammed V", "Les Rouges", "Rouge et blanc"));
+        toutesLesEquipes.add(new Equipe("FAR", "Association Sportive des Forces Armées Royales", R.drawable.far, Equipe.CLUB,
+                "1958", "Rabat", "Stade Prince Moulay Abdellah", "Les Militaires", "Jaune et noir"));
+        toutesLesEquipes.add(new Equipe("RSB", "Renaissance Sportive de Berkane", R.drawable.berkane, Equipe.CLUB,
+                "1938", "Berkane", "Stade Municipal de Berkane", "Les Orange", "Orange et blanc"));
         equipesAffichees.addAll(toutesLesEquipes);
 
         // ListView + adaptateur (chaque ligne = CardView)
@@ -50,7 +57,18 @@ public class MainActivity extends AppCompatActivity {
 
         listView.setOnItemClickListener((parent, view, position, id) -> {
             Equipe e = equipesAffichees.get(position);
-            Toast.makeText(this, e.getDescription(), Toast.LENGTH_SHORT).show();
+
+            Intent intent = new Intent(MainActivity.this, DetailActivity.class);
+            intent.putExtra("titre", e.getTitre());
+            intent.putExtra("description", e.getDescription());
+            intent.putExtra("image", e.getImage());
+            intent.putExtra("type", e.getType());
+            intent.putExtra("fondation", e.getFondation());
+            intent.putExtra("ville", e.getVille());
+            intent.putExtra("stade", e.getStade());
+            intent.putExtra("surnom", e.getSurnom());
+            intent.putExtra("couleurs", e.getCouleurs());
+            startActivity(intent);
         });
 
         // Boutons de filtre

@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#EEF3F8">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <ImageView
+            android:id="@+id/imageDetail"
+            android:layout_width="140dp"
+            android:layout_height="140dp"
+            android:layout_gravity="center_horizontal"
+            android:scaleType="fitCenter" />
+
+        <TextView
+            android:id="@+id/textTitreDetail"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:gravity="center"
+            android:textSize="30sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/textDescriptionDetail"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:textSize="16sp" />
+
+        <androidx.cardview.widget.CardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            app:cardCornerRadius="16dp"
+            app:cardElevation="8dp">
+
+            <TableLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:padding="12dp"
+                android:stretchColumns="1">
+
+                <TableRow android:padding="8dp">
+                    <TextView
+                        android:text="Type :"
+                        android:textStyle="bold" />
+                    <TextView android:id="@+id/valType" />
+                </TableRow>
+
+                <TableRow android:padding="8dp">
+                    <TextView
+                        android:text="Fondation :"
+                        android:textStyle="bold" />
+                    <TextView android:id="@+id/valFondation" />
+                </TableRow>
+
+                <TableRow android:padding="8dp">
+                    <TextView
+                        android:text="Ville :"
+                        android:textStyle="bold" />
+                    <TextView android:id="@+id/valVille" />
+                </TableRow>
+
+                <TableRow android:padding="8dp">
+                    <TextView
+                        android:text="Stade :"
+                        android:textStyle="bold" />
+                    <TextView android:id="@+id/valStade" />
+                </TableRow>
+
+                <TableRow android:padding="8dp">
+                    <TextView
+                        android:text="Surnom :"
+                        android:textStyle="bold" />
+                    <TextView android:id="@+id/valSurnom" />
+                </TableRow>
+
+                <TableRow android:padding="8dp">
+                    <TextView
+                        android:text="Couleurs :"
+                        android:textStyle="bold" />
+                    <TextView android:id="@+id/valCouleurs" />
+                </TableRow>
+            </TableLayout>
+        </androidx.cardview.widget.CardView>
+
+        <Button
+            android:id="@+id/btnRetour"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="20dp"
+            android:text="Retour" />
+    </LinearLayout>
+</ScrollView>
