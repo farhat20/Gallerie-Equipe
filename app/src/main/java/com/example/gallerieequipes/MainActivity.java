@@ -1,0 +1,76 @@
+package com.example.gallerieequipes;
+
+import android.os.Bundle;
+import android.widget.Button;
+import android.widget.ListView;
+import android.widget.Toast;
+
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowCompat;
+import androidx.core.view.WindowInsetsCompat;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class MainActivity extends AppCompatActivity {
+
+    private final List<Equipe> toutesLesEquipes = new ArrayList<>();
+    private final List<Equipe> equipesAffichees = new ArrayList<>();
+    private EquipeAdapter adapter;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        WindowCompat.enableEdgeToEdge(getWindow());
+        setContentView(R.layout.activity_main);
+
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.root), (v, insets) -> {
+            Insets s = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+            v.setPadding(s.left, s.top, s.right, s.bottom);
+            return insets;
+        });
+
+        // Données
+        toutesLesEquipes.add(new Equipe("MAR", "Équipe nationale du Maroc (Lions de l'Atlas)", R.drawable.maroc, Equipe.NATIONALE));
+        toutesLesEquipes.add(new Equipe("SEN", "Équipe nationale du Sénégal", R.drawable.senegal, Equipe.NATIONALE));
+        toutesLesEquipes.add(new Equipe("EGY", "Équipe nationale d'Égypte", R.drawable.egypte, Equipe.NATIONALE));
+        toutesLesEquipes.add(new Equipe("RCA", "Raja Club Athletic", R.drawable.raja, Equipe.CLUB));
+        toutesLesEquipes.add(new Equipe("WAC", "Wydad Athletic Club", R.drawable.wydad, Equipe.CLUB));
+        toutesLesEquipes.add(new Equipe("FAR", "Association Sportive des Forces Armées Royales", R.drawable.far, Equipe.CLUB));
+        toutesLesEquipes.add(new Equipe("RSB", "Renaissance Sportive de Berkane", R.drawable.berkane, Equipe.CLUB));
+
+        equipesAffichees.addAll(toutesLesEquipes);
+
+        // ListView + adaptateur (chaque ligne = CardView)
+        ListView listView = findViewById(R.id.listEquipes);
+        adapter = new EquipeAdapter(this, equipesAffichees);
+        listView.setAdapter(adapter);
+
+        listView.setOnItemClickListener((parent, view, position, id) -> {
+            Equipe e = equipesAffichees.get(position);
+            Toast.makeText(this, e.getDescription(), Toast.LENGTH_SHORT).show();
+        });
+
+        // Boutons de filtre
+        Button btnTous = findViewById(R.id.btnTous);
+        Button btnNationales = findViewById(R.id.btnNationales);
+        Button btnClubs = findViewById(R.id.btnClubs);
+
+        btnTous.setOnClickListener(v -> filtrer(null));
+        btnNationales.setOnClickListener(v -> filtrer(Equipe.NATIONALE));
+        btnClubs.setOnClickListener(v -> filtrer(Equipe.CLUB));
+    }
+
+    // type == null -> toutes les équipes
+    private void filtrer(String type) {
+        equipesAffichees.clear();
+        for (Equipe e : toutesLesEquipes) {
+            if (type == null || e.getType().equals(type)) {
+                equipesAffichees.add(e);
+            }
+        }
+        adapter.notifyDataSetChanged();
+    }
+}
